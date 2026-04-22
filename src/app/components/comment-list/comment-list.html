@@ -1,0 +1,12 @@
+<table class="table table-border">
+<tbody>
+@for (c of data | async; track $index) {
+    <div>
+       <td><h4>{{c.id}}</h4></td>
+      <td><h4>{{c.name}}</h4></td>
+    <td><h4>{{c.email}}</h4></td>
+      <td><h4>{{c.body}}</h4></td>
+    </div>
+  }
+</tbody>
+</table>

@@ -1,0 +1,88 @@
+<!--add employee-->
+<div class="container">
+    <h4><fa-icon [icon]="faEdit"></fa-icon>Add new employee</h4>
+    <div class="row">
+        <div >
+            ID:<input [(ngModel)]="newEmployee.id">
+          </div>
+      <div >
+      Name:<input placeholder="Name" [(ngModel)]="newEmployee.name">
+      </div>
+      <div >
+        Salary:<input type="number" [(ngModel)]="newEmployee.salary">
+      </div>
+      <div>
+        Department:<input placeholder="Department" [(ngModel)]="newEmployee.department">
+      </div>
+      <div>
+        Gender:<select [(ngModel)]="newEmployee.gender">
+          <option value="">Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn btn-info" (click)="addEmployee()">Add</button>
+      </div>
+    </div>
+  </div>
+<!--display table-->
+<div class="container mt-5">
+    <h5 class="text-center">Employee Data</h5>
+    <table class="table table-bordered text-center">
+        <thead>
+            <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Salary</th>
+            <th>Department</th>
+            <th>Gender</th>
+            <th>Operations</th>
+        </tr>
+        </thead>
+        <tbody>
+            @for(emp of employees;track $index){
+                <tr>
+                    <td>{{emp.id}}</td>
+                    <td>{{emp.name}}</td>
+                    <td>{{emp.salary}}</td>
+                    <td>{{emp.department}}</td>
+                    <td>{{emp.gender}}</td>
+                    <td>
+                        <button class="btn btn-success btn-sm me-2"
+                        data-bs-toggle="modal"
+                        data-bs-target="#viewModal"
+                        (click)="viewEmployee(emp)">
+                        <fa-icon [icon]="faEye"></fa-icon>
+                        View
+                      </button>
+                        <button class="btn btn-danger btn-sm" (click)="deleteEmployee(emp.id) ">
+                            <fa-icon [icon]="faTrash"></fa-icon>Delete</button>
+                      </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>
+<!--display details-->
+<div class="modal fade" id="viewModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Employee Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" *ngIf="selectedEmployee">
+        ID: {{selectedEmployee.id}}, Name: {{selectedEmployee.name}}, Salary: {{selectedEmployee.salary}}, Department: {{selectedEmployee.department}}, Gender: {{selectedEmployee.gender}}
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  

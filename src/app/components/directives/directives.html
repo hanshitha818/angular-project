@@ -1,0 +1,187 @@
+<h3 class="text-center">Let's learn Directives</h3>
+
+<div class="border border-2 rounded-2 p-2 my-2">
+  <div>If Else Before Angular 17 </div>
+  <div>Note: To use Old if-else we need CommonModule</div>
+  <input type="number" [(ngModel)]="num" />
+
+  <div *ngIf="num%2 ==0">{{num}} is Even Number</div>
+  <div *ngIf="num%2 !==0">{{num}} is Odd Number</div>
+</div>
+
+<div class="border border-2 rounded-2 p-2 my-2">
+  <div>If Else Before Angular 17 </div>
+  @if(num%2 ==0){
+      <div>{{num}} is Even Number</div>
+  }@else {
+    <div>{{num}} is Odd Number</div>
+  }
+</div>
+
+<div class="border border-2 rounded-2 p-2 my-2">
+  <div>Switch Case::</div>
+  @switch (num) {
+    @case (1) { <h4>Monday</h4> }
+    @case (2) { <h4>Tuesday</h4> }
+    @case (3) { <h4>Wednesday</h4> }
+    @case (4) { <h4>Thursday</h4> }
+    @case (5) { <h4>Friday</h4> }
+    @case (6) { <h4>Saturday</h4> }
+    @case (7) { <h4>Sunday</h4> }
+    @default { <h4>Not a Valid number</h4> }
+  }
+</div>
+
+<div class="border border-2 rounded-2 p-2 my-2">
+  <div>Car List using For::</div>
+  <ul>
+    @for (car of carArr; track $index) {
+      <li>{{car}}</li>
+    }@empty {
+	    No Cars To Display
+	  }
+  </ul>
+</div>
+
+<div class="border border-2 rounded-2 p-2 my-2">
+  <div>Employee Table using For::</div>
+
+  <table class="table table-bordered">
+    <tbody>
+      @for (emp of employees; track emp.id) { <!--or use track $index-->
+        <tr>
+            <td>{{$index}}</td>
+          <td>{{emp.id}}</td>
+          <td>{{emp.name}}</td>
+          <td>{{emp.gender}}</td>
+          <td>{{emp.role}}</td>
+          <td>{{emp.salary}}</td>
+          <td>{{emp.status}}</td>
+          <td>{{$first}}</td>
+          <td>{{$last}}</td>
+          <td>{{$even}}</td>
+          <td>{{$odd}}</td>
+          <td>{{$count}}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div>
+    <select [(ngModel)]="status">
+        <option value="All">All</option>
+        <option value="Completed">Completed</option>
+        <option value="Pending">Pending</option>
+    </select>
+
+    <div *ngFor="let task of newTasks">
+
+    <input type="checkbox" [(ngModel)]="task.completed">
+    <span [style.color]="task.completed ? 'gray' : 'black'">{{ task.title }} </span>
+    </div>
+    <h4>{{count}} out of {{tasks.length}} tasks completed</h4>
+  </div>
+
+  <p [style.color]="num % 2 == 0 ? 'blue' : 'red'"> Add a style </p>
+<p [style.fontSize.px]='num % 2 == 0 ? 24 : 36'> Add style with unit </p>
+<p [style.background-color]=" num % 2 == 0?'green':'blue' "> Add style conditionally </p>
+<p [ngStyle]="num % 2 == 0 ? myStyle1 : myStyle2"> NgStyle for multiple values </p>
+<!--<p [ngStyle]="myFunction()"> NgStyle for multiple values </p>-->
+
+
+<button class="btn" [ngClass]="num % 2 == 0 ? 'btn-success' : 'btn-danger'">
+    Class Binding Example
+</button>
+
+<div>Assignment</div>
+<!--1. Dropdown-->
+<div>
+  <select [(ngModel)]="status2">
+    <option value="All">All</option>
+    <option value="Completed">Completed</option>
+    <option value="Pending">Pending</option>
+  </select>
+  @for(t of newTasks2;track t.id){
+    <div>
+      <input type="checkbox" [(ngModel)]="t.completed">
+      <h5 [ngClass]="{ 'completed': t.completed }">
+        {{t.title}}
+      </h5>
+    </div>
+  }
+  <h5>Completed tasks: {{count2}}</h5>
+</div>
+<!--2.-->
+<select [(ngModel)]="select">
+  @for(c of categories;track c){
+    <option [value]="c">{{c}}</option>
+  }
+</select>
+  <div>
+    @for(p of newProducts;track p.id){
+      <div class="card">
+      <img [src]="p.image">
+        <h4>{{p.title}}</h4>
+        <p> {{p.price}}</p>
+        <small>{{p.category}}</small>
+  </div>
+}
+  @empty {
+    <h4>No products found</h4>
+  }
+
+<!--3.-->
+<div>
+  @for(i of cartItems;track i.id){
+    <div class="card">
+      <h4>{{ i.name }}</h4>
+      <p>Price:{{i.price}}</p>
+      <div>
+        <button (click)="decrease(i)">-</button>
+        <span>{{i.qty}}</span>
+        <button (click)="increase(i)">+</button>
+      </div>
+      <p>Item Total: ₹ {{i.price*i.qty}}</p>
+    </div>
+  }
+  <h5>Total Price:{{total}}</h5>
+    </div>
+  
+</div>
+<!--4. -->
+<!--a. Display Salary in green if salary > 50000, else Display Salary in red, using [ngStyle]-->
+<div></div>
+<table class="table table-bordered">
+  <tr>
+    <th>Name</th>
+    <th>Role</th>
+    <th>Salary</th>
+    <th>Status</th>
+  </tr>
+  @for(e of employees;track e.id){
+    <tr [ngClass]="{inactive:e.status==='Inactive',
+      manager:e.role==='Manager'}"
+    [ngStyle]="{
+      'background-color':e.role==='Manager'?'lightyellow':
+        e.role==='Developer' ? 'lightblue':
+        'lightpink'
+    }">
+    <td>{{e.name}}</td>
+    <td>{{e.role}}</td>
+    <td>
+      <span [ngStyle]="{color:e.salary>50000?'green':'red'}">
+
+      <span [ngClass]="{
+        'badge-green':e.salary>70000,
+        'badge-orange':e.salary>=40000 && e.salary<=70000,
+        'badge-red':e.salary<40000
+      }"> {{e.salary}}</span>
+      </span>
+    </td>
+    <td>{{e.status}}</td>
+    
+  </tr>
+  }
+  </table>
+
+</div>

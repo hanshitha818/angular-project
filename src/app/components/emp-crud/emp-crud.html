@@ -1,0 +1,8 @@
+<h2 class="text-center">Employee Operations</h2>
+
+
+<app-employee-table 
+  [employees]="employees"
+  (deleteEvent)="deleteEmployee($event)">
+</app-employee-table>
+<app-employee-add (addEvent)="addEmployee($event)"></app-employee-add>

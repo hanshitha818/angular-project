@@ -1,0 +1,31 @@
+<select [(ngModel)]="selectGender" (change)="changeTable()">
+    <option value="All">All</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+</select>
+
+<div class="container mt-5">
+    <h5 class="text-center">Employee Data</h5>
+    <table class="table table-bordered text-center">
+        <thead>
+            <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Salary</th>
+        </tr>
+        </thead>
+        <tbody>
+            @for(emp of employees;track $index){
+                <tr>
+                    <td>{{emp.id}}</td>
+                    <td>{{emp.name}}</td>
+                    <td>{{emp.gender}}</td>
+                    <td>{{emp.salary}}</td>
+                    
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>

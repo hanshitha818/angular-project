@@ -1,0 +1,119 @@
+<h3 class="text-center"> Let's learn angular pipes</h3>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>lowercase,uppercase,titlecase pipe</div>
+    <div> username without pipe:{{userName}}</div>
+    <div> username after pipe:{{userName | uppercase}}</div>
+    <div> username after pipe:{{userName | lowercase}}</div>
+    <div> username after pipe:{{userName | titlecase}}</div>
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>Currency pipe</div>
+    <div> salary before pipe:{{salary}}</div>
+    <div> salary after pipe:{{salary | currency}}</div>
+    <div> salary after pipe:'INR':{{salary | currency:'INR' }}</div>
+    <div> salary after pipe:'EUR':{{salary | currency:'EUR' }}</div>
+    <div> salary after pipe:'&yen':{{salary | currency:'&yen;' }}</div>
+    
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>Date pipe</div>
+    <div> Date before pipe:{{dateObj}}</div>
+    <div> Date after pipe:{{dateObj | date:'short'}}</div>
+    <div> Date after pipe:{{dateObj | date:'medium' }}</div>
+    <div> Date after pipe:{{dateObj | date:'long' }}</div>
+    <div> Date after pipe:{{dateObj | date:'shortDate' }}</div>
+    <div> Date after pipe:{{dateObj | date:'mediumDate' }}</div>
+    <div> Date after pipe:{{dateObj | date:'fullDate' }}</div>
+    <div> Date after pipe:{{dateObj | date:'longDate' }}</div>
+    <div> Date after pipe:{{dateObj | date:'shortTime' }}</div>
+
+    <div> Date after pipe:{{dateObj | date:'dd-MMM-yyyy' }}</div>
+
+    
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>Number Pipe & percent pipe</div>
+    <div> {{100000000 | number}} </div>
+<div>{{ 12.111222333 | number: "3.2-5" }}</div>
+<div>{{ 12.1 | number: "3.2-5" }}</div>
+<div>{{0.5 | number:'3.2-5'}}</div>
+
+<div>{{2.5 | percent}}</div>
+<div>{{2.5 | percent:'2.2-5'}}</div>
+<div>{{0.024 | percent}}</div>
+
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+<div>Json Pipe & keyvalue pipe</div>
+<div>{{user |json}}</div>
+
+@for(entry of user | keyvalue; track $index){
+    <div>{{entry.key}}={{entry.value}}</div>
+}
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>Slice pipe</div>
+
+    <div>{{cars | slice : 2 : 4}}</div>
+    <div>{{'Angular is a Framework' | slice : 0 : 7}}</div>
+    <div>{{'Angular is a Framework' | slice : 0 : -4}}</div>
+    </div>
+
+    <textarea [(ngModel)]='msg' maxlength="100"></textarea>
+    <div>Message:{{msg}}</div>
+    <!--<div>Remaining Chars: {{msg | remaining}}</div>-->
+
+    <div class="border border-2 rounded-2 p-2 m-2">
+
+    <h3>Assignment</h3>
+    <h5>1</h5>
+    <div>{{21| ordinal}}</div>
+    <div>{{22| ordinal}}</div>
+    <div>{{23| ordinal}}</div>
+    <div>{{24| ordinal}}</div>
+    <h5>2</h5>
+    <div>{{"1111222233334444" | creditcard}}</div>
+    <h5>3</h5>
+    <div>"04-06-2020"</div>
+    <div>{{"04-06-2020"|age}}</div>
+    <h5>4</h5>
+
+              
+    <input [(ngModel)]="text" placeholder="Search..." >
+    <table class="table table-bordered">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Gender</th>
+          <th>Salary</th>
+        </tr>
+
+        @for(emp of employees| search:text;track emp.id){
+          <tr>
+            <td>{{emp.id}}</td>
+            <td>{{emp.name|salutation:emp.gender}}</td>
+            <td>{{emp.gender}}</td>
+            <td>{{emp.salary}}</td>
+          </tr>
+        }
+      </table>
+
+      <div class="border border-2 rounded-2 p-2 m-2">
+        <h4>Need of impure pipe</h4>
+      @for(item of arr| mysort;track $index){
+        <b>{{item}} &nbsp;</b>
+      }
+      </div>
+      <div>
+        <input type="number" #newNum/>
+        <button class="mx-1" (click) ="arr.push(+newNum.value)">Add new num</button>
+      </div>
+
+</div>
+

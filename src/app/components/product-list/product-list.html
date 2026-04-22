@@ -1,0 +1,45 @@
+<h3 class="text-center">Product List</h3>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-4">
+
+        <button (click)="openSweetAlert()" class="btn btn-primary">Sweet Alert</button>
+        <button (click)="openSnackBar()" class="btn btn-primary">Snack Bar</button>
+        <div class="col-sm-4">
+            Categories
+          </div>
+    </div>
+
+    <div class="col-sm-4">
+      <input type="search" name="" id="" class="form-control" ((input))="filterProducts($event)"  appTextOnly appDisablePaste> <!--appTextOnly is custom directive and input is host element-->
+    </div>
+    <div class="col-sm-4">
+      <button class="btn btn-secondary" (click)="sortAsc()">Sort Desc</button>
+      <button class="btn btn-primary" (click)="sortDesc()">Sort Asc</button>
+    </div>
+  </div>
+  <div class="row mt-2">
+    @for (product of productArr | paginate: { itemsPerPage: 4, currentPage: p};track $index;) {
+      <div class="col-sm-3">
+        <div class="card text-center">
+          <img src="{{product.images[0]}}" class="card-img-top" alt="..." height="150">
+          <div class="card-body" appZoomin>
+            <p class="card-text">{{product.title}}</p>
+            <p class="card-text">{{product.category}}</p>
+            <p class="card-text">Price: {{product.price}}</p>
+            <p class="card-text">
+              Rating: {{product.rating}}
+              <fa-icon [icon]="faStar"></fa-icon>
+            </p>
+            <a href="#" class="btn btn-primary">Details</a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+  <div class='col-sm-6 offset-3 mt-3'>
+
+    <pagination-controls (pageChange)="p = $event"></pagination-controls>
+  </div>
+</div>

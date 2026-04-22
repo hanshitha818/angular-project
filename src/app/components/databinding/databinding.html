@@ -1,0 +1,124 @@
+<h3 class ="text-center">Let's learn Data Binding</h3>
+
+<div class="border border-3 rounded-3 p-3">
+    <div>Interpolation Binding</div>
+    <!-- view(.html) can only read data from component(.ts)-->
+    <div> Name:{{myName}}</div> <!--Interpolation binding(One way binding) {{}}-->
+    <img src="{{img_src}}" alt="" width="250" height="250"/>
+
+
+    <!--Property Binding []-->
+    <img [src]="img_src" alt="" width="250" height="250"/>
+    <img bind-src="img_src" alt="" width="250" height="250"/>
+
+    <!---->
+    <div class="mt-2">
+        1way:<input value="{{myName}}"/><!--Interpolation(can use for text/expressions)-->
+        1way:<input [value]="myName"/><!--Property(can use for boolean values)-->
+        1way:<input bind-value="myName" /><!--Property-->
+
+
+    <!--Changes made here, changes everywhere else(2way binding)-->
+        2way:<input [(ngModel)]="myName"/>
+    </div>
+
+    <div>
+        <button class="btn btn-success" disabled="{{flag}}">Click Me</button><!--This remains disabled all the time coz it converts flag value to string(disabled=true)-->
+        <button class="btn btn-success" [disabled]="flag">Click Me</button><!--They depend on the flag-->
+        <button class="btn btn-success" bind-disabled="flag">Click Me</button>
+    
+
+        <span>Flag::{{flag}}</span>
+        <!--Event Binding-->
+        <button (click)="toggleFlag()">Toggle Flag</button>
+        <button on-click="toggleFlag()">Toggle Flag</button>
+
+
+        <!--Assignment-->
+        <!--1. Paragraph Toggle-->
+    <div>ASSIGNMENT
+        <div> 
+            <!--1-->
+        <button (click)="toggleParagraph()">{{flag2?'Hide':'Show'}}</button>
+        <p [hidden]="!flag2"> Hi this is a paragraph added to demonstrate paragraph toggle.</p>
+        </div>
+    <div>
+        <!--2-->
+        <select (change)="dropChange($event)" id="">
+            <option value="">SELECT STATE</option>
+            <option value="AZ">ARIZONA</option>
+            <option value="CA">CALIFORNIA</option>
+            <option value="FL">FLORIDA</option>
+            <option value="GA">GEORGIA</option>
+            <option value="NC">NORTH CAROLINA</option>
+            <option value="TX">TEXAS</option>
+            <option value="VA">VIRGNIA</option>
+        </select>
+    </div>
+    <div>State:{{state}}</div>
+    <br>
+    <!--3-->
+    <h6>Enter Password:</h6>
+    <div>
+        <input [type]="pass?'password':'text'">
+        <button (click)="togglePassword()">{{pass?'show':'hide'}}</button>
+    </div>
+    <!--4-->
+    <div>
+        <h4>
+        Counter:{{c}}
+    </h4>
+    <button (click)="increment()">Increment</button>
+    <button (click)="decrement()">Decrement</button>
+    <button (click)="reset()">Reset</button>
+    </div>
+    <br>
+    <!--5-->
+    <h6>Celsius to Farenheit conversion:</h6>
+    <div>
+        <input type="number" [(ngModel)]="celsius">
+        <p>Farenheit: {{(celsius * 9/5) + 32}}</p>
+    </div>
+
+    <!--6-->
+    <input type="time" [(ngModel)]="currTime">
+    <h4>Current time:{{currTime}}</h4>
+    <h4>{{greetUser()}}</h4>
+    <h4>{{greet}}</h4>
+
+    <!--7-->
+    <h4>Enter your text:</h4>
+    <textarea maxLength="100" [(ngModel)]="inputText"></textarea>
+    <h4>Characters:{{char}}</h4>
+    <h4>Words:{{word}}</h4>
+    <h4>Remaining chars:{{rem}}</h4>
+    </div>
+
+    <!--8. Create two input boxes and a dropdown (+ , - , * , /) and perform arithmetic operations based on the selected operator.-->
+    
+
+    <!-- <div class="border border-3 rounded-3 p-3">
+        <div>Add 2 numbers using 2-way binding</div>
+        <div>
+          <input type="number" [(ngModel)]="num1" />
+          <input type="number" [(ngModel)]="num2" />
+        </div>
+        <div>Addition of {{num1}} and {{num2}} is {{num1+num2}}</div>
+      </div> -->
+      
+      <div class="border border-3 rounded-3 p-3 mt-2">
+        <div>Add 2 numbers template reference variable</div>
+        <div>
+          <input type="number" #myBox1 />
+          <input type="number" #myBox2 />
+        </div>
+        <div>Addition of {{myBox1.value}} and {{myBox2.value}} is {{addResult}}</div>
+      
+        <button (click)="addition(myBox1.value,myBox2.value)">Add</button>
+      </div>
+
+
+    </div>
+    </div>
+
+
